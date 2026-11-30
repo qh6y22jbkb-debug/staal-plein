@@ -47,7 +47,8 @@ export class KommaSpel extends Minispel {
     this.beantwoord = false;
     this.redenKnoppen = null;
     this.inhoud.innerHTML = '';
-    this.stapEl = el('div', 'ww-stap', T.zoek);
+    this.stapEl = el('div', 'ww-stap'); // alleen bij Goud: welke komma en waarom
+    this.stapEl.hidden = true;
     this.zinEl = el('div', 'bb-zin km-zin');
     this.knoppenRij = el('div', 'ww-keuzes bb-knoppen');
     this.inhoud.append(this.stapEl, this.zinEl, this.knoppenRij);
@@ -149,6 +150,7 @@ export class KommaSpel extends Minispel {
     this.blokken.forEach(({ knop }, i) => knop.classList.toggle('bb-doel', i === nr));
     const totaal = this.goedeNrs.length;
     const vraag = opmaak(T.welkeReden.replace('{woord}', this.woorden[nr].woord));
+    this.stapEl.hidden = false;
     this.stapEl.innerHTML = totaal > 1 ? `${T.stap.replace('{nr}', this.redenNr + 1).replace('{totaal}', totaal)}: ${vraag}` : vraag;
     this.knoppenRij.innerHTML = '';
     this.redenKnoppen = REDENEN.map((r, i) => {

@@ -12,6 +12,9 @@ const UITERLIJK = {
   isch: { kleur: 0x7048e8, luifel: ['#7048e8', '#ffffff'], bord: '#5f3dc4', stem: 0.85, karakters: ['tobias'], letters: ['i', 's', 'c', 'h'], letterKleur: '#5f3dc4' },
   colawoord: { kleur: 0xe03131, luifel: ['#e03131', '#ffffff'], bord: '#c92a2a', stem: 1.0, karakters: ['carlo'], letters: ['c', 'o', 'l', 'a'], letterKleur: '#c92a2a' },
   stationrijtje: { kleur: 0x1c7ed6, luifel: ['#1c7ed6', '#ffffff'], bord: '#1864ab', stem: 1.2, karakters: ['patty'], letters: ['t', 'i', 'e'], letterKleur: '#1864ab', zwaailicht: true },
+  // Blok 4: de tussen-s (de karakters van Carlo Cola en Cisca Cent, met een nieuwe naam).
+  tussens: { kleur: 0xf76707, luifel: ['#f76707', '#ffffff'], bord: '#d9480f', stem: 1.0, karakters: ['carlo'], letters: ['s', '+', 's'], letterKleur: '#d9480f' },
+  tussenssz: { kleur: 0x1098ad, luifel: ['#1098ad', '#ffffff'], bord: '#0b7285', stem: 1.3, karakters: ['cisca'], letters: ['s', 'z', 's'], letterKleur: '#0b7285' },
   herhaalmix: { kleur: 0x0ca678, luifel: ['#0ca678', '#ffd43b'], bord: '#099268', stem: 1.05, karakters: ['max'], letters: ['c', 'ei', 'isch', 'tie'], letterKleur: '#099268' },
 };
 
