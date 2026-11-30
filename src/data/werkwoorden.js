@@ -23,7 +23,10 @@
  * ============================================================
  */
 
-export const WERKWOORD_TEKSTEN = {
+import { VARIANT } from './onderdelen.js';
+import * as BLOK4 from './blok4/werkwoorden.js';
+
+const WERKWOORD_TEKSTEN_BLOK3 = {
   pleinTitel: 'Werkwoordenwereld',
   startTitel: 'Werkwoordenwereld',
   startOndertitel: 'Herhalingsblok Staal · Basisschool De Bunders · groep 7',
@@ -37,9 +40,9 @@ export const WERKWOORD_TEKSTEN = {
 };
 
 /** Zo heten de niveaus in de Werkwoordenwereld. */
-export const WERKWOORD_NIVEAUS = ['🥉 Brons', '🥈 Zilver', '🥇 Goud'];
+const WERKWOORD_NIVEAUS_BLOK3 = ['🥉 Brons', '🥈 Zilver', '🥇 Goud'];
 
-export const WERKWOORD_KRAMEN = [
+const WERKWOORD_KRAMEN_BLOK3 = [
   {
     id: 'sterk',
     kraamNaam: 'Dirk de Drummer',
@@ -183,7 +186,7 @@ function herken(zin, isOpdracht) {
   };
 }
 
-export const WERKWOORD_SPELLEN = {
+const WERKWOORD_SPELLEN_BLOK3 = {
   /* ---------- 1. Sterke werkwoorden (Dirk de Drummer) ---------- */
   sterk: {
     titel: 'Sterke werkwoorden',
@@ -487,10 +490,18 @@ export const WERKWOORD_SPELLEN = {
 };
 
 /** Waar de meesters hun vraag over stellen (een Zilver-vraag van een van de kramen). */
-export const WERKWOORD_MEESTER = {
+const WERKWOORD_MEESTER_BLOK3 = {
   sterk: { intro: 'Mijn vraag gaat over sterke werkwoorden.', vraag: 'Typ het werkwoord in de verleden tijd:' },
   tegenwoordig: { intro: 'Mijn vraag gaat over de tegenwoordige tijd.', vraag: 'Typ de goede vorm van het werkwoord:' },
   verleden: { intro: "Mijn vraag gaat over de verleden tijd en 't kofschip-x.", vraag: 'Typ het werkwoord in de verleden tijd:' },
   voltooid: { intro: 'Mijn vraag gaat over de voltooide tijd.', vraag: 'Typ het voltooid deelwoord:' },
   gebiedend: { intro: 'Mijn vraag gaat over de gebiedende wijs.', vraag: 'Typ de opdracht (de gebiedende wijs):' },
 };
+
+/* Blok 4 (bouwvariant VITE_WERELD=blok4): dezelfde kramen, andere inhoud (src/data/blok4/werkwoorden.js). */
+const IS_BLOK4 = VARIANT === 'blok4';
+export const WERKWOORD_TEKSTEN = IS_BLOK4 ? BLOK4.WERKWOORD_TEKSTEN : WERKWOORD_TEKSTEN_BLOK3;
+export const WERKWOORD_NIVEAUS = IS_BLOK4 ? BLOK4.WERKWOORD_NIVEAUS : WERKWOORD_NIVEAUS_BLOK3;
+export const WERKWOORD_KRAMEN = IS_BLOK4 ? BLOK4.WERKWOORD_KRAMEN : WERKWOORD_KRAMEN_BLOK3;
+export const WERKWOORD_SPELLEN = IS_BLOK4 ? BLOK4.WERKWOORD_SPELLEN : WERKWOORD_SPELLEN_BLOK3;
+export const WERKWOORD_MEESTER = IS_BLOK4 ? BLOK4.WERKWOORD_MEESTER : WERKWOORD_MEESTER_BLOK3;

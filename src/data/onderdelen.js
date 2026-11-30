@@ -42,5 +42,12 @@ export const ONDERDELEN = {
  *  het schoolplein doet niet mee (startteksten: REKENPLEIN_START in src/data/rekenen.js).
  *  Gewoon `npm run build` of `npm run deploy` = Staal Plein zoals hierboven ingesteld.
  */
-export const VARIANT = import.meta.env?.VITE_WERELD === 'rekenen' ? 'rekenen' : '';
+/*
+ *  BOUWVARIANT BLOK 4 (voor Meester Jop: Staal Plein – blok 4)
+ *  Bouw je met VITE_WERELD=blok4, dan is alles hetzelfde als hierboven, maar met de inhoud van
+ *  Staal blok 4 (src/data/blok4/): werkwoorden met z, v en x op het plein, de tussen-s in de school
+ *  en de komma in de Bieb.
+ */
+const WERELD = import.meta.env?.VITE_WERELD;
+export const VARIANT = WERELD === 'rekenen' || WERELD === 'blok4' ? WERELD : '';
 if (VARIANT === 'rekenen') Object.assign(ONDERDELEN, { rekenwereld: true, spellingwereld: false, bieb: false });

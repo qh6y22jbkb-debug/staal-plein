@@ -348,7 +348,10 @@ async function speelSpellingspel(kraam) {
 
 async function speelBiebspel(kraam) {
   // Het biebspel wordt pas geladen als je er een start (Wanda Woordsoort heeft een eigen spel).
-  const { BiebSpel } = kraam.data.woordsoorten ? { BiebSpel: (await import('./bieb/woordsoortspel.js')).WoordsoortSpel } : await import('./bieb/biebspel.js');
+  // Blok 4: de leesplekken met de komma hebben een eigen spel.
+  const { BiebSpel } = kraam.data.komma
+    ? { BiebSpel: (await import('./bieb/kommaspel.js')).KommaSpel }
+    : kraam.data.woordsoorten ? { BiebSpel: (await import('./bieb/woordsoortspel.js')).WoordsoortSpel } : await import('./bieb/biebspel.js');
   dialoog.acties = null; // dialoog dicht zonder terug te gaan naar het plein
   dialoog.sluit();
   const p = kraam.data;

@@ -18,7 +18,10 @@
  * ============================================================
  */
 
-export const BIEB = {
+import { VARIANT } from './onderdelen.js';
+import * as BLOK4 from './blok4/bieb.js';
+
+const BIEB_BLOK3 = {
   naam: 'De Bieb',
   deurBord: '📚 De Bieb',
   welkom: 'Welkom in de Bieb! Bij elke leesplek oefen je een stukje zinsontleding.',
@@ -31,7 +34,7 @@ export const BIEB = {
   griezelBord: 'Griezelboeken',
 };
 
-export const BIEBKAART = {
+const BIEBKAART_BLOK3 = {
   titel: 'Biebkaart',
   teller: '{aantal}/{totaal} Goud',
   medailles: ['', '🥉', '🥈', '🥇'],
@@ -77,7 +80,7 @@ export const BIEB_TEKSTEN = {
  * De zeven leesplekken. zoek = welk zinsdeel je zoekt (rt = rangtelwoord, met eigen zinnen: BIEB_TELZINNEN).
  * goud = welke zinsdelen je bij Goud na elkaar zoekt (meerdere zinsdelen in één zin).
  */
-export const BIEB_PLEKKEN = [
+const BIEB_PLEKKEN_BLOK3 = [
   {
     id: 'persoonsvorm', zoek: 'pv', goud: ['pv', 'ow'], naam: 'Peter Persoonsvorm', onderwerp: 'persoonsvorm', icoon: '🎯',
     karakter: 'peter', kleur: '#1c7ed6',
@@ -225,7 +228,7 @@ export const BIEB_ZINNEN = [
 ];
 
 /** Kinderen die door de Bieb lopen (aanspreken met E) en wat ze zeggen. */
-export const BIEB_KINDEREN = {
+const BIEB_KINDEREN_BLOK3 = {
   namen: ['Saar', 'Milan', 'Nora', 'Bilal'],
   uitspraken: [
     'Sst! In de bieb praten we zachtjes.',
@@ -398,3 +401,10 @@ export const WOORDSOORT_ZINNEN = [
   { niveau: 3, zin: 'Tom/zn en/vw Lisa/zn hebben/hww een/lw papieren/sbn draak/zn gemaakt/vd.' },
   { niveau: 3, zin: 'De/lw honderd/tw gasten/zn aten/ww taart/zn, maar/vw de/lw bruid/zn at/ww alleen fruit/zn.' },
 ];
+
+/* Blok 4 (bouwvariant VITE_WERELD=blok4): dezelfde Bieb, met de komma (src/data/blok4/bieb.js). */
+const IS_BLOK4 = VARIANT === 'blok4';
+export const BIEB = IS_BLOK4 ? BLOK4.BIEB : BIEB_BLOK3;
+export const BIEBKAART = IS_BLOK4 ? BLOK4.BIEBKAART : BIEBKAART_BLOK3;
+export const BIEB_PLEKKEN = IS_BLOK4 ? BLOK4.BIEB_PLEKKEN : BIEB_PLEKKEN_BLOK3;
+export const BIEB_KINDEREN = IS_BLOK4 ? BLOK4.BIEB_KINDEREN : BIEB_KINDEREN_BLOK3;

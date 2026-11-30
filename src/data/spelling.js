@@ -19,6 +19,9 @@
  * ============================================================
  */
 
+import { VARIANT } from './onderdelen.js';
+import * as BLOK4 from './blok4/spelling.js';
+
 export const SPELLING_INSTELLINGEN = {
   // Lokaal 5 (het stationrijtje, -tie) aan of uit.
   stationrijtje: true,
@@ -27,7 +30,7 @@ export const SPELLING_INSTELLINGEN = {
 };
 
 /** Teksten van de Spellingwereld (vervangen die van Leergroep 3 – Rekenen). */
-export const SPELLING_LEERGROEP = {
+const SPELLING_LEERGROEP_BLOK3 = {
   naam: 'Spellingwereld',
   deurBord: 'Spellingwereld',
   welkom: 'Welkom in de Spellingwereld! In elk lokaal oefen je een spellingcategorie.',
@@ -35,7 +38,7 @@ export const SPELLING_LEERGROEP = {
   slotTitel: 'De Spellingwereld is nog dicht',
 };
 
-export const SPELLINGKAART = {
+const SPELLINGKAART_BLOK3 = {
   titel: 'Spellingkaart',
   teller: '{aantal}/{totaal} Goud',
   medailles: ['', '🥉', '🥈', '🥇'],
@@ -127,13 +130,13 @@ const ALLE_LOKALEN = [
 ];
 
 /** De lokalen die meedoen (lokaal 5 kan uit). Een lokaal dat uit staat, heeft geen kraam. */
-export const SPELLING_LOKALEN = ALLE_LOKALEN.map((l) => (
+const SPELLING_LOKALEN_BLOK3 = ALLE_LOKALEN.map((l) => (
   l.cat === 'tie' && !SPELLING_INSTELLINGEN.stationrijtje
     ? { nummer: l.nummer, id: l.id, naam: `Lokaal ${l.nummer}`, onderwerp: 'gesloten', icoon: '🚪', uit: true }
     : l
 ));
 
-export const SPELLING_WOORDEN = {
+const SPELLING_WOORDEN_BLOK3 = {
   centwoord: [
     { w: '[c]ent', zin: 'Een euro is honderd ___.' },
     { w: '[c]entrum', zin: 'We gaan winkelen in het ___ van de stad.' },
@@ -285,7 +288,7 @@ export const SPELLING_WOORDEN = {
  * Hoe het spel zelf foute schrijfwijzen maakt, per categorie. Het spel kiest er steeds één uit,
  * dus het ene kind ziet 'gezondheit' en het andere 'gezondhijd'.
  */
-export const FOUTE_KLANK = {
+const FOUTE_KLANK_BLOK3 = {
   centwoord: { c: ['s'] },
   colawoord: { c: ['k'] },
   heidteit: { heid: ['heit', 'hijd', 'hijt'], teit: ['tijt', 'teid', 'tijd'] },
@@ -294,7 +297,7 @@ export const FOUTE_KLANK = {
 };
 
 /** Kinderen die door de Spellingwereld lopen (aanspreken met E) en wat ze zeggen. */
-export const SPELLING_KINDEREN = {
+const SPELLING_KINDEREN_BLOK3 = {
   namen: ['Yara', 'Luuk', 'Isa', 'Omar', 'Julia', 'Thijs'],
   uitspraken: [
     'Hoor je een s, maar schrijf je een c? Dan is het een centwoord, zoals citroen!',
@@ -311,3 +314,21 @@ export const SPELLING_KINDEREN = {
     'Ik heb al Brons bij Cisca Cent. Nu nog Zilver!',
   ],
 };
+
+/* ---------- Blok 4 (bouwvariant VITE_WERELD=blok4, inhoud in src/data/blok4/spelling.js) ---------- */
+const IS_BLOK4 = VARIANT === 'blok4';
+
+/** Lokaal 3, 4 en 5 in blok 4: herhaling van een categorie uit blok 3 (zelfde woorden en uitleg). */
+const HERHAAL_LOKALEN = BLOK4.HERHAAL_LOKALEN.map(({ nummer, cat }) => {
+  const l = ALLE_LOKALEN.find((x) => x.cat === cat);
+  return { ...l, nummer, onderwerp: `${l.onderwerp} (herhaling)` };
+});
+
+export const SPELLING_LEERGROEP = IS_BLOK4 ? { ...SPELLING_LEERGROEP_BLOK3, ...BLOK4.SPELLING_LEERGROEP } : SPELLING_LEERGROEP_BLOK3;
+export const SPELLINGKAART = IS_BLOK4 ? BLOK4.SPELLINGKAART : SPELLINGKAART_BLOK3;
+export const SPELLING_LOKALEN = IS_BLOK4
+  ? [BLOK4.LOKAAL_TUSSENS, BLOK4.LOKAAL_TUSSENS_SZ, ...HERHAAL_LOKALEN, BLOK4.LOKAAL_MIX]
+  : SPELLING_LOKALEN_BLOK3;
+export const SPELLING_WOORDEN = IS_BLOK4 ? { ...SPELLING_WOORDEN_BLOK3, ...BLOK4.SPELLING_WOORDEN } : SPELLING_WOORDEN_BLOK3;
+export const FOUTE_KLANK = IS_BLOK4 ? { ...FOUTE_KLANK_BLOK3, ...BLOK4.FOUTE_KLANK } : FOUTE_KLANK_BLOK3;
+export const SPELLING_KINDEREN = IS_BLOK4 ? BLOK4.SPELLING_KINDEREN : SPELLING_KINDEREN_BLOK3;

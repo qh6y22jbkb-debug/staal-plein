@@ -488,3 +488,13 @@ canvas.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; 
 .bb-woord:disabled:not(.bb-doel):not(.zd-ow) { opacity: .8; }
 .ws-keuze { font-size: 17px !important; padding: 6px 12px !important; }
 .ws-keuze:disabled:not(.goed) { opacity: .4; }
+
+/* ============ De Bieb (blok 4): de komma ============ */
+.km-zin { gap: 8px 4px; }
+.km-stuk { display: inline-flex; align-items: baseline; }
+.km-komma { font-size: 28px; font-weight: 700; color: #f59f00; width: 0; overflow: hidden; display: inline-block; }
+.km-komma.te-zien { width: auto; margin: 0 2px; }
+.km-komma.goed { color: #2b8a3e; }
+.km-voor { margin: 0 2px 0 0; }
+.km-na { margin-left: 0; }
+@media (max-width: 600px) { .km-komma { font-size: 21px; } }
