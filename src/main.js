@@ -43,6 +43,13 @@ import { toonStartscherm } from './ui/startscherm.js';
 import { ONDERDELEN, VARIANT } from './data/onderdelen.js';
 // Bouwvariant Rekenplein: meteen in de school (rekenwereld) en daar blijven; het plein doet niet mee.
 const ALLEEN_SCHOOL = VARIANT === 'rekenen';
+// Het Voorportaal (Meester Jop): het kind heeft een missie en begint in een eigen ruimte met alleen die kraam.
+// De brug (Meester Jop) zet window.meesterJop.missie; de server heeft het kind al naar deze pagina gestuurd.
+const IN_VOORPORTAAL = location.pathname.includes('/voorportaal/');
+const MISSIE = IN_VOORPORTAAL ? window.meesterJop?.missie ?? null : null;
+if (IN_VOORPORTAAL && !MISSIE) location.replace('../'); // geen missie (of buiten Meester Jop): gewoon naar het plein
+import { VOORPORTAAL as VP_TEKSTEN } from './data/voorportaal.js';
+import { toonVoorportaalStart, startGlitches, minderBeweging } from './ui/voorportaalstart.js';
 import { LeerkrachtSlot, isLeerkrachtSneltoets } from './ui/leerkrachtslot.js';
 import { confetti } from './ui/confetti.js';
 import { Vuurwerk } from './wereld/vuurwerk.js';
@@ -684,6 +691,9 @@ const GEBOUWEN = {
     buiten: { x: GYMDEUR.x - 3, z: GYMDEUR.z, richting: -Math.PI / 2 }, deurTekst: GYM },
   bieb: { titel: BIEB.naam, welkom: BIEB.welkom, klasse: 'in-bieb', camera: { pitch: 0.62, afstand: 6.5 },
     buiten: { x: BIEBDEUR.x, z: BIEBDEUR.z + 3.2, richting: 0 }, deurTekst: BIEB },
+  // Het Voorportaal: de 'deur' is de lichtpoort (dicht tot de missie gehaald is).
+  voorportaal: { titel: VP_TEKSTEN.naam, welkom: VP_TEKSTEN.welkom, klasse: 'in-voorportaal', camera: { pitch: 0.26, afstand: 10.5 },
+    buiten: { x: STARTPLEK.x, z: STARTPLEK.z, richting: 0 }, deurTekst: { naarBuitenToets: VP_TEKSTEN.poortWolkje, naarBuitenTik: VP_TEKSTEN.poortWolkje } },
 };
 
 function zetSpelerIn(doelScene) {
@@ -728,6 +738,9 @@ async function naarBinnen(soort = 'school') {
   } else if (soort === 'bieb') {
     const { Bieb } = await import('./binnen/bieb.js');
     binnen = new Bieb();
+  } else if (soort === 'voorportaal') {
+    const { Voorportaal } = await import('./binnen/voorportaal.js');
+    binnen = new Voorportaal(MISSIE, { minderBeweging: minderBeweging() });
   } else {
     const { Leergroep3 } = await import('./binnen/leergroep3.js');
     binnen = new Leergroep3({ wereld: SCHOOL_SOORT });
@@ -772,7 +785,7 @@ function ruimBinnenOp() {
 }
 
 async function naarBuiten() {
-  if (bezigMetWisselen || !binnen || ALLEEN_SCHOOL) return;
+  if (bezigMetWisselen || !binnen || ALLEEN_SCHOOL || IN_VOORPORTAAL) return; // (voorportaal: de poort, zie stap 4)
   bezigMetWisselen = true;
   besturing.aan = false;
   besturing.doel = null;
@@ -1151,6 +1164,8 @@ renderer.setAnimationLoop(frame);
 let startOpen = true;
 // Rekenplein: meteen naar binnen (nog vóór het eerste beeld, dus het plein wordt nooit getekend).
 if (ALLEEN_SCHOOL) naarBinnen();
+// Voorportaal: meteen de eigen ruimte (het plein wordt nooit getekend).
+const voorportaalKlaar = IN_VOORPORTAAL && MISSIE ? naarBinnen('voorportaal') : null;
 besturing.aan = false;
 /* ---------- Leerkrachtmodus: alles vrijspelen met de code ---------- */
 
@@ -1201,7 +1216,20 @@ window.addEventListener('keydown', (e) => {
   openVenster(leerkrachtSlot);
 }, true);
 
-toonStartscherm(uiLaag, () => {
+if (IN_VOORPORTAAL && MISSIE) {
+  toonVoorportaalStart(uiLaag, MISSIE, async ({ minderBeweging: rustig }) => {
+    startOpen = false;
+    geluid.plop();
+    await voorportaalKlaar;
+    besturing.aan = true;
+    if (binnen?.soort === 'voorportaal') {
+      binnen.minderBeweging = rustig;
+      binnen.startOpbouw();
+    }
+    hud.toonMelding(VP_TEKSTEN.welkom);
+    startGlitches(document.getElementById('spel'));
+  });
+} else toonStartscherm(uiLaag, () => {
   startOpen = false;
   besturing.aan = true;
   geluid.plop();

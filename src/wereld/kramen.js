@@ -4,8 +4,8 @@ import { KRAMEN, WINKEL } from '../data/oefeningen.js';
 import { Karakter, STIJLEN } from '../karakters.js';
 import { LEESKRAAM } from '../data/leeskaartjes.js';
 
-// Uiterlijk per kraam (kleuren, karakters, versiering).
-const UITERLIJK = {
+// Uiterlijk per kraam (kleuren, karakters, versiering). Ook gebruikt door het voorportaal (src/binnen/voorportaal.js).
+export const UITERLIJK = {
   kofschip: { kleur: 0x8b3a2b, luifel: ['#d9473e', '#ffffff'], bord: '#d9473e', stem: 0.7, karakters: ['kapitein'], versier: versierPiraat },
   taarten: { kleur: 0xf3a6c0, luifel: ['#f783ac', '#fff0f6'], bord: '#e64980', stem: 1.25, karakters: ['tessa'], versier: versierTaarten },
   drummer: { kleur: 0x2a6fb5, luifel: ['#1c7ed6', '#ffd43b'], bord: '#1c7ed6', stem: 0.9, karakters: ['dirk'], versier: versierDrums },

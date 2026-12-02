@@ -928,3 +928,20 @@ body.in-bieb .stempelkaart:not(.biebkaart) { display: none; }
 .biebkaart .sk-vak.brons .sk-icoon, .biebkaart .sk-vak.zilver .sk-icoon, .biebkaart .sk-vak.goud .sk-icoon { filter: none; opacity: 1; }
 .biebkaart .sk-sterren { font-size: 16px; text-shadow: none; background: transparent; }
 body.in-bieb .rijknop { display: none; }
+
+/* ============ Het Voorportaal (Meester Jop) ============ */
+/* Geen kaarten, geen vervoer: alleen de missiekraam. */
+body.in-voorportaal .stempelkaart, body.in-voorportaal .rijknop { display: none; }
+.vp-start { background: radial-gradient(circle at 50% 40%, #ffffff, #d8ecff); }
+.vp-kaart { text-align: center; border-color: #74c0fc; }
+.vp-titel { color: #1864ab; letter-spacing: 0.02em; }
+.vp-verbinden { font-size: 22px; color: #1c7ed6; font-variant-numeric: tabular-nums; }
+.vp-balk { height: 14px; border-radius: 999px; background: #e7f5ff; overflow: hidden; border: 2px solid #a5d8ff; margin: 6px 0 14px; }
+.vp-vul { height: 100%; width: 0; background: linear-gradient(90deg, #74c0fc, #4dabf7); border-radius: 999px; }
+.vp-overslaan { font: inherit; font-size: 16px; background: none; border: 0; color: #1864ab; text-decoration: underline; cursor: pointer; }
+.vp-missie { margin: 4px 0; color: #1864ab; }
+.vp-niveau { font-size: 26px; font-weight: 800; margin: 0 0 8px; }
+.vp-rustig { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 16px; cursor: pointer; }
+.vp-rustig input { width: 20px; height: 20px; }
+/* Korte, zachte glitch: het beeld schuift heel even een paar pixels opzij, met een vleugje kleur. */
+#spel.vp-glitch canvas { transform: translateX(4px); filter: hue-rotate(18deg) saturate(1.15); }

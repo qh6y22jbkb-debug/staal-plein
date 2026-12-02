@@ -346,9 +346,16 @@ export class Bieb {
       { x: maxX - 1.6, z: 6.4, draai: -Math.PI / 2 }, // Ronja Rangtelwoord
       { x: minX + 1.6, z: 6.4, draai: Math.PI / 2 }, // Wanda Woordsoort
     ];
-    const STEM = { peter: 0.75, olga: 1.35, gijs: 1.1, lies: 1.2, bob: 0.9, ronja: 1.3, wanda: 1.25 };
     BIEB_PLEKKEN.forEach((plek, i) => {
       const { x, z, draai } = plekken[i];
+      this.bouwLeesplek(plek, x, z, draai);
+    });
+  }
+
+  /** Eén leesplek: kast, lage bak, karakter en naambord (ook gebruikt door het voorportaal). */
+  bouwLeesplek(plek, x, z, draai) {
+    const STEM = { peter: 0.75, olga: 1.35, gijs: 1.1, lies: 1.2, bob: 0.9, ronja: 1.3, wanda: 1.25 };
+    {
       const g = new THREE.Group();
       g.position.set(x, 0, z);
       g.rotation.y = draai;
@@ -382,7 +389,8 @@ export class Bieb {
         isBiebplek: true,
         update(dt, t, spelerPos) { k.update(dt, t, spelerPos); },
       });
-    });
+      return this.kramen.at(-1);
+    }
   }
 
   /** Bij de deur terug naar het plein? */
@@ -409,4 +417,16 @@ export class Bieb {
     this.licht.shadow.map?.dispose();
     this.scene.clear();
   }
+}
+
+/**
+ * Eén losse leesplek in een andere ruimte (het voorportaal), met precies dezelfde bouwcode als in de Bieb.
+ * @returns de kraam (data, groep, praatPunt, karakters, isBiebplek)
+ */
+export function bouwLosseLeesplek(ouder, botsing, plek, x, z, draai) {
+  const helper = Object.create(Bieb.prototype);
+  Object.assign(helper, { groep: ouder, botsing, kramen: [], eigen: new Set(), boekTex: [1, 2, 3].map((n) => boekenTextuur(n)) });
+  const kraam = helper.bouwLeesplek(plek, x, z, draai);
+  kraam.opruimen = () => { for (const t of helper.boekTex) t.dispose(); for (const m of helper.eigen) m.dispose(); };
+  return kraam;
 }

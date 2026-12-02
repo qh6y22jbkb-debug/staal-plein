@@ -51,12 +51,17 @@ export function bouwSpellingkramen(ouder, botsing, plek) {
     const { kant, zc } = plek(i);
     const x = kant * 10.3;
     const draai = -kant * Math.PI / 2; // voorkant (lokaal +z) wijst naar het leerplein
-    const stijl = { ...UITERLIJK[lokaal.id] };
-    stijl.versier = versierLetters(stijl);
-    const data = { ...lokaal, kraamNaam: lokaal.naam, karakterNaam: lokaal.naam, leerdoel: lokaal.onderwerp };
-    const kraam = bouwKraam(ouder, botsing, data, stijl, x, zc, draai);
-    kraam.isSpellingkraam = true;
-    kramen.push(kraam);
+    kramen.push(bouwSpellingkraam(ouder, botsing, lokaal, x, zc, draai));
   });
   return kramen;
+}
+
+/** Eén spellingkraam (ook gebruikt door het voorportaal: src/binnen/voorportaal.js). */
+export function bouwSpellingkraam(ouder, botsing, lokaal, x, z, draai) {
+  const stijl = { ...UITERLIJK[lokaal.id] };
+  stijl.versier = versierLetters(stijl);
+  const data = { ...lokaal, kraamNaam: lokaal.naam, karakterNaam: lokaal.naam, leerdoel: lokaal.onderwerp };
+  const kraam = bouwKraam(ouder, botsing, data, stijl, x, z, draai);
+  kraam.isSpellingkraam = true;
+  return kraam;
 }
