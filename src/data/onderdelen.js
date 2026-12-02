@@ -48,6 +48,7 @@ export const ONDERDELEN = {
  *  Staal blok 4 (src/data/blok4/): werkwoorden met z, v en x op het plein, de tussen-s in de school
  *  en de komma in de Bieb.
  */
-const WERELD = import.meta.env?.VITE_WERELD;
+// (In Node, bijv. voor de kramenlijst van Meester Jop, komt de variant uit process.env.)
+const WERELD = import.meta.env?.VITE_WERELD ?? globalThis.process?.env?.VITE_WERELD;
 export const VARIANT = WERELD === 'rekenen' || WERELD === 'blok4' ? WERELD : '';
 if (VARIANT === 'rekenen') Object.assign(ONDERDELEN, { rekenwereld: true, spellingwereld: false, bieb: false });

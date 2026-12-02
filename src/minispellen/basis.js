@@ -289,7 +289,8 @@ export class Minispel {
         niveau: this.niveau,
         goed: this.inEenKeer,
         totaal: this.aantalVragen,
-        details: { wereld: this.wereld ?? undefined, fouten: this.foutLabels ?? [] },
+        // kraam: welke kraam (voor de missies in het voorportaal van Meester Jop)
+        details: { wereld: this.wereld ?? undefined, kraam: this.kraam?.data?.id ?? undefined, fouten: this.foutLabels ?? [] },
       });
     } catch { /* niet in Meester Jop */ }
   }
