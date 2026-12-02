@@ -20,6 +20,11 @@ export const VOORPORTAAL = {
   welkom: 'Welkom in Het Voorportaal! Loop naar de kraam en haal je missie.',
   poortDicht: 'Haal je missie om verder te gaan',
   poortWolkje: '🔒 Haal je missie om verder te gaan',
+  // Missie gehaald
+  feestTitel: '🎉 Missie voltooid!',
+  feestTekst: 'Super! Je hebt je missie gehaald. De lichtpoort is open: loop erdoor naar het Staalplein!',
+  poortOpen: 'De poort is open!',
+  poortOpenWolkje: '✨ Loop door de poort naar het plein',
   // Instelling (rechtsboven, in de hulp)
   minderBeweging: 'Minder bewegende effecten',
 };

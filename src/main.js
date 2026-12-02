@@ -693,7 +693,11 @@ const GEBOUWEN = {
     buiten: { x: BIEBDEUR.x, z: BIEBDEUR.z + 3.2, richting: 0 }, deurTekst: BIEB },
   // Het Voorportaal: de 'deur' is de lichtpoort (dicht tot de missie gehaald is).
   voorportaal: { titel: VP_TEKSTEN.naam, welkom: VP_TEKSTEN.welkom, klasse: 'in-voorportaal', camera: { pitch: 0.26, afstand: 10.5 },
-    buiten: { x: STARTPLEK.x, z: STARTPLEK.z, richting: 0 }, deurTekst: { naarBuitenToets: VP_TEKSTEN.poortWolkje, naarBuitenTik: VP_TEKSTEN.poortWolkje } },
+    buiten: { x: STARTPLEK.x, z: STARTPLEK.z, richting: 0 },
+    deurTekst: {
+      get naarBuitenToets() { return binnen?.poortOpen ? VP_TEKSTEN.poortOpenWolkje : VP_TEKSTEN.poortWolkje; },
+      get naarBuitenTik() { return binnen?.poortOpen ? VP_TEKSTEN.poortOpenWolkje : VP_TEKSTEN.poortWolkje; },
+    } },
 };
 
 function zetSpelerIn(doelScene) {
@@ -785,7 +789,8 @@ function ruimBinnenOp() {
 }
 
 async function naarBuiten() {
-  if (bezigMetWisselen || !binnen || ALLEEN_SCHOOL || IN_VOORPORTAAL) return; // (voorportaal: de poort, zie stap 4)
+  if (IN_VOORPORTAAL) { doorDeLichtpoort(); return; } // het voorportaal heeft geen 'buiten', alleen de poort
+  if (bezigMetWisselen || !binnen || ALLEEN_SCHOOL) return;
   bezigMetWisselen = true;
   besturing.aan = false;
   besturing.doel = null;
@@ -1113,12 +1118,52 @@ function beweegSpeler(dt, bots) {
 
 let klimCamera = false;
 
+/* ---------- Het Voorportaal: missie gehaald → feest → poort open → naar het plein ---------- */
+
+// De brug (Meester Jop) laat weten dat de server de missie als gehaald heeft opgeslagen.
+let missieGehaald = false;
+let missieFeestGeweest = false;
+let opWegNaarPlein = false;
+if (IN_VOORPORTAAL) window.addEventListener('meester-jop-missie-gehaald', () => { missieGehaald = true; });
+
+/** Pas als het spel en het gesprek dicht zijn: feest en de poort gaat open. */
+function controleerMissieFeest() {
+  if (!missieGehaald || missieFeestGeweest || binnen?.soort !== 'voorportaal' || dialoog.open || startOpen) return;
+  missieFeestGeweest = true;
+  binnen.openPoort();
+  geluid.slotOpen();
+  geluid.feestmuziek();
+  if (!binnen.minderBeweging) confetti(220);
+  toonBanner(VP_TEKSTEN.feestTitel);
+  voorlezen.zeg(VP_TEKSTEN.feestTekst);
+  hud.toonMelding(VP_TEKSTEN.feestTekst);
+}
+
+/** Bij de poort: dicht → even melden; open → naar het echte plein (de server laat het kind nu door). */
+async function doorDeLichtpoort() {
+  if (opWegNaarPlein || bezigMetWisselen) return;
+  if (!binnen?.poortOpen) { hud.toonMelding(VP_TEKSTEN.poortDicht); geluid.bijna(); return; }
+  opWegNaarPlein = true;
+  bezigMetWisselen = true;
+  besturing.aan = false;
+  besturing.doel = null;
+  besturing.ingedrukt.clear();
+  hud.toonWolkje(null);
+  geluid.woesj();
+  await naarWit();
+  location.replace('../'); // /spel/<spel>/voorportaal/ → /spel/<spel>/
+}
+
 /** In een gebouw (Leergroep 3 of de gymzaal): lopen, wolkjes, activiteiten en tekenen. Het plein staat stil. */
 function frameBinnen(dt) {
   // De gymzaal neemt de besturing over tijdens het klimmen; verder gewoon lopen.
   const overgenomen = besturing.aan && binnen.besturingOvernemen?.(dt);
   if (!overgenomen) beweegSpeler(dt, binnen.botsing);
   if (!binnen) return;
+  if (IN_VOORPORTAAL) {
+    controleerMissieFeest();
+    if (binnen.isDoorPoort?.(speler.positie)) doorDeLichtpoort();
+  }
   // Tijdens het klimmen kijkt de camera van iets lager mee (anders zit hij bovenin tegen het plafond).
   if (binnen.bezig && !klimCamera) { klimCamera = true; volgCam.draaiNaar(speler.richting + Math.PI, -0.05); }
   else if (!binnen.bezig && klimCamera) { klimCamera = false; volgCam.draaiNaar(volgCam.yaw, GEBOUWEN[binnen.soort].camera.pitch); }

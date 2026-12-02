@@ -211,6 +211,53 @@ export class Voorportaal {
     this.poortDoos = this.botsing.dozen.at(-1);
   }
 
+  /**
+   * Missie gehaald: de poort gaat open. Het scherm licht op en wordt een heldere doorgang,
+   * het slotje wordt "De poort is open!" en je kunt er doorheen lopen.
+   * Bij "Minder bewegende effecten" gaat hij meteen open, zonder flits.
+   */
+  openPoort() {
+    if (this.poortOpen) return;
+    this.poortOpen = true;
+    const i = this.botsing.dozen.indexOf(this.poortDoos);
+    if (i >= 0) this.botsing.dozen.splice(i, 1);
+    // Nieuw bord bovenop de boog.
+    this.poortGroep.remove(this.slotBord);
+    this.slotBord.geometry.dispose();
+    this.slotBord.material.map?.dispose();
+    this.slotBord.material.dispose();
+    this.slotBord = tekstBord(['✨', T.poortOpen], 4.4, 1.3, { kleur: '#0b7285', achter: 'rgba(255,255,255,0.92)', rand: '#66d9e8', groot: 46 });
+    this.slotBord.position.set(0, 6.6 + 1.15, 0.05);
+    this.poortGroep.add(this.slotBord);
+    // Het scherm wordt een lichte doorgang (wit met een zachte gloed eromheen).
+    this.scherm.material.color.set(0xffffff);
+    const tex = canvasTextuur(128, 256, (ctx, w, h) => {
+      const r = ctx.createRadialGradient(w / 2, h * 0.55, 4, w / 2, h * 0.55, h * 0.55);
+      r.addColorStop(0, 'rgba(255,255,255,1)');
+      r.addColorStop(0.6, 'rgba(197,246,250,0.85)');
+      r.addColorStop(1, 'rgba(116,192,252,0)');
+      ctx.fillStyle = r;
+      ctx.fillRect(0, 0, w, h);
+    });
+    this.licht = new THREE.Mesh(new THREE.PlaneGeometry(7, 9), this.mat({ map: tex, transparent: true, depthWrite: false }));
+    this.licht.position.set(0, 3.2, 0.1);
+    this.licht.userData.geenKlik = true;
+    this.poortGroep.add(this.licht);
+    // Een lichtpad over de vloer naar de poort.
+    const pad = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 5.2), this.mat({ color: 0xc5f6fa, transparent: true, opacity: 0.7, depthWrite: false }));
+    pad.rotation.x = -Math.PI / 2;
+    pad.position.set(0, 0.035, POORT_Z + 2.6);
+    pad.userData.geenKlik = true;
+    this.groep.add(pad);
+    this.pad = pad;
+    this.poortOpenTijd = this.tijd;
+  }
+
+  /** Loopt de speler door de open poort? */
+  isDoorPoort(p) {
+    return this.poortOpen && p.z < POORT_Z + 0.35 && Math.abs(p.x) < 2.2;
+  }
+
   /** Lichte gloed onder en rond de kraam. */
   bouwGloed() {
     const tex = canvasTextuur(128, 128, (ctx, w, h) => {
@@ -310,7 +357,7 @@ export class Voorportaal {
     }
   }
 
-  /** Bij de poort? (praten met E bij de poort geeft de melding dat hij nog dicht is) */
+  /** Bij de poort? (E of tikken: dicht → een melding, open → naar het plein) */
   isBijDeurTerug(p) {
     return Math.hypot(p.x - this.deurTerug.x, p.z - this.deurTerug.z) < 2.4;
   }
@@ -321,6 +368,14 @@ export class Voorportaal {
     for (const k of this.kramen) k.update(dt, t, spelerPos);
     if (this.bord) this.bord.position.y = 5.35 + (this.minderBeweging ? 0 : Math.sin(this.tijd * 1.2) * 0.08);
     if (this.gloed) this.gloed.material.opacity = this.minderBeweging ? 0.9 : 0.75 + Math.sin(this.tijd * 1.6) * 0.15;
+    if (this.poortOpen) {
+      // Eerst een korte, zachte opgloei (ongeveer 1 seconde), daarna rustig ademend licht.
+      const f = this.minderBeweging ? 1 : Math.min(1, (this.tijd - this.poortOpenTijd) / 1.1);
+      const adem = this.minderBeweging ? 0 : Math.sin(this.tijd * 1.8) * 0.06;
+      this.scherm.material.opacity = 0.45 + f * 0.4 + adem;
+      this.licht.material.opacity = f * (0.9 + adem);
+      this.licht.scale.setScalar(0.6 + f * 0.4);
+    }
     for (const z of this.zwevers) {
       const s = z.userData.zweef;
       z.rotation.y += dt * s.snel;
