@@ -283,10 +283,17 @@ export class Voorportaal {
     this.groep.add(this.bord);
   }
 
+  /** "Minder bewegende effecten" aan of uit tijdens het spelen (vanuit de hulp rechtsboven). */
+  zetMinderBeweging(aan) {
+    this.minderBeweging = aan;
+    if (!aan && !this.zwevers.length) this.bouwZwevers(true);
+    for (const z of this.zwevers) z.visible = !aan;
+  }
+
   /** Zwevende doorzichtige blokjes en losse letters (rustig draaiend). */
-  bouwZwevers() {
-    this.zwevers = [];
-    if (this.minderBeweging) return;
+  bouwZwevers(toch = false) {
+    this.zwevers ??= [];
+    if (this.minderBeweging && !toch) return;
     const blokMat = this.mat({ color: 0xa5d8ff, transparent: true, opacity: 0.35, depthWrite: false });
     const geo = new THREE.BoxGeometry(0.7, 0.7, 0.7);
     const woorden = ['a', 'k', 's', 'z', 'v', 'x', 'ij', ',', 'ei', 'de', 'te', '’'];

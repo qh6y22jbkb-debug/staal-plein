@@ -8,11 +8,16 @@ import { VOORPORTAAL as T } from '../data/voorportaal.js';
 
 const SLEUTEL_RUSTIG = 'staal-minder-beweging'; // per kind bewaard (gaat via de brug mee naar de server)
 
+/** Staat "Minder bewegende effecten" aan? Nog niets gekozen: volg de instelling van de computer. */
 export function minderBeweging() {
-  try { return localStorage.getItem(SLEUTEL_RUSTIG) === '1'; } catch { return false; }
+  let waarde = null;
+  try { waarde = localStorage.getItem(SLEUTEL_RUSTIG); } catch { /* geen opslag */ }
+  if (waarde === '1') return true;
+  if (waarde === '0') return false;
+  return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 }
 
-function zetMinderBeweging(aan) {
+export function zetMinderBeweging(aan) {
   try { localStorage.setItem(SLEUTEL_RUSTIG, aan ? '1' : '0'); } catch { /* geen opslag */ }
 }
 

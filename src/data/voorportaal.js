@@ -25,6 +25,7 @@ export const VOORPORTAAL = {
   feestTekst: 'Super! Je hebt je missie gehaald. De lichtpoort is open: loop erdoor naar het Staalplein!',
   poortOpen: 'De poort is open!',
   poortOpenWolkje: '✨ Loop door de poort naar het plein',
-  // Instelling (rechtsboven, in de hulp)
+  // Instelling (op de missiekaart en rechtsboven in de hulp)
   minderBeweging: 'Minder bewegende effecten',
+  opnieuwNiet: 'Opnieuw beginnen kan pas op het plein.',
 };

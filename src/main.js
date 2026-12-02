@@ -49,7 +49,7 @@ const IN_VOORPORTAAL = location.pathname.includes('/voorportaal/');
 const MISSIE = IN_VOORPORTAAL ? window.meesterJop?.missie ?? null : null;
 if (IN_VOORPORTAAL && !MISSIE) location.replace('../'); // geen missie (of buiten Meester Jop): gewoon naar het plein
 import { VOORPORTAAL as VP_TEKSTEN } from './data/voorportaal.js';
-import { toonVoorportaalStart, startGlitches, minderBeweging } from './ui/voorportaalstart.js';
+import { toonVoorportaalStart, startGlitches, minderBeweging, zetMinderBeweging } from './ui/voorportaalstart.js';
 import { LeerkrachtSlot, isLeerkrachtSneltoets } from './ui/leerkrachtslot.js';
 import { confetti } from './ui/confetti.js';
 import { Vuurwerk } from './wereld/vuurwerk.js';
@@ -854,6 +854,8 @@ function toonBanner(tekst) {
 /* ---------- Opnieuw beginnen ---------- */
 
 hud.opOpnieuw = () => {
+  // In het voorportaal niet: dan zou je op het plein staan terwijl je missie nog open is.
+  if (IN_VOORPORTAAL) { hud.toonMelding(VP_TEKSTEN.opnieuwNiet); return; }
   ruimBinnenOp(); // opnieuw beginnen gebeurt altijd op het schoolplein
   // Eerst de modules (die houden ook dingen in het geheugen bij), dan alle opslag.
   voortgang.wis();
@@ -1262,13 +1264,27 @@ window.addEventListener('keydown', (e) => {
 }, true);
 
 if (IN_VOORPORTAAL && MISSIE) {
+  // In de hulp rechtsboven: "Minder bewegende effecten" (ook tijdens het spelen aan en uit te zetten).
+  const rustigLabel = document.createElement('label');
+  rustigLabel.className = 'vp-rustig hulp-rustig';
+  const rustigVink = document.createElement('input');
+  rustigVink.type = 'checkbox';
+  rustigVink.checked = minderBeweging();
+  rustigVink.addEventListener('change', () => {
+    zetMinderBeweging(rustigVink.checked);
+    if (binnen?.soort === 'voorportaal') binnen.zetMinderBeweging(rustigVink.checked);
+    rustigVink.blur(); // anders vangt het vinkje de spatiebalk
+  });
+  rustigLabel.append(rustigVink, ` ${VP_TEKSTEN.minderBeweging}`);
+  hud.hulp.append(rustigLabel);
   toonVoorportaalStart(uiLaag, MISSIE, async ({ minderBeweging: rustig }) => {
+    rustigVink.checked = rustig;
     startOpen = false;
     geluid.plop();
     await voorportaalKlaar;
     besturing.aan = true;
     if (binnen?.soort === 'voorportaal') {
-      binnen.minderBeweging = rustig;
+      binnen.zetMinderBeweging(rustig);
       binnen.startOpbouw();
     }
     hud.toonMelding(VP_TEKSTEN.welkom);
@@ -1337,5 +1353,6 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// Handig voor testen in de console.
-window.__spel = { get binnenKinderen() { return binnenKinderen; }, biebvoortgang, biebkaart, speelBiebspel, naarBieb: () => naarBinnen('bieb'), spellingvoortgang, spellingkaart, speelSpellingspel, rijden, vervoerbezit, gymtijd, naarGym: () => naarBinnen('gym'), dansen, dansbezit, dansmenu, rekenkaart, startRekenFeest, schoolSlot, probeerNaarBinnen, get schoolOpen() { return schoolOpen; }, rekenvoortgang, get binnen() { return binnen; }, naarBinnen, naarBuiten, leeskraam, leesvenster, leesMelding, speler, besturing, volgCam, hud, botsing, frame, kramen, boetiek, poort, naarVoetbal, naarPlein, get voetbal() { return voetbal; }, meesters, meestervraag, winkel, kastvenster, kledingkast, kinderen, dialoog, munten, muntenteller, pleinMuntjes, voortgang, stempelkaart, startFeest, oorkonde, vuurwerk, startGesprek, speelMinispel, get actiefSpel() { return actiefSpel; }, renderer, scene, camera };
+// Handig voor testen in de console. Niet in het voorportaal van de online versie (daar zou je
+// er via naarVoetbal/naarPlein langs de dichte poort kunnen).
+if (!IN_VOORPORTAAL || import.meta.env.DEV) window.__spel = { get binnenKinderen() { return binnenKinderen; }, biebvoortgang, biebkaart, speelBiebspel, naarBieb: () => naarBinnen('bieb'), spellingvoortgang, spellingkaart, speelSpellingspel, rijden, vervoerbezit, gymtijd, naarGym: () => naarBinnen('gym'), dansen, dansbezit, dansmenu, rekenkaart, startRekenFeest, schoolSlot, probeerNaarBinnen, get schoolOpen() { return schoolOpen; }, rekenvoortgang, get binnen() { return binnen; }, naarBinnen, naarBuiten, leeskraam, leesvenster, leesMelding, speler, besturing, volgCam, hud, botsing, frame, kramen, boetiek, poort, naarVoetbal, naarPlein, get voetbal() { return voetbal; }, meesters, meestervraag, winkel, kastvenster, kledingkast, kinderen, dialoog, munten, muntenteller, pleinMuntjes, voortgang, stempelkaart, startFeest, oorkonde, vuurwerk, startGesprek, speelMinispel, get actiefSpel() { return actiefSpel; }, renderer, scene, camera };

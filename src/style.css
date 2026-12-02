@@ -931,7 +931,9 @@ body.in-bieb .rijknop { display: none; }
 
 /* ============ Het Voorportaal (Meester Jop) ============ */
 /* Geen kaarten, geen vervoer: alleen de missiekraam. */
-body.in-voorportaal .stempelkaart, body.in-voorportaal .rijknop { display: none; }
+body.in-voorportaal .stempelkaart, body.in-voorportaal .rijknop,
+body.in-voorportaal .hulp-vervoer, body.in-voorportaal [data-knop="opnieuw"] { display: none; }
+.hulp-rustig { margin-top: 8px; font-size: 15px; }
 .vp-start { background: radial-gradient(circle at 50% 40%, #ffffff, #d8ecff); }
 .vp-kaart { text-align: center; border-color: #74c0fc; }
 .vp-titel { color: #1864ab; letter-spacing: 0.02em; }
