@@ -15,7 +15,7 @@ const UITERLIJK = {
   // Blok 4: de tussen-s (de karakters van Carlo Cola en Cisca Cent, met een nieuwe naam).
   tussens: { kleur: 0xf76707, luifel: ['#f76707', '#ffffff'], bord: '#d9480f', stem: 1.0, karakters: ['carlo'], letters: ['s', '+', 's'], letterKleur: '#d9480f' },
   tussenssz: { kleur: 0x1098ad, luifel: ['#1098ad', '#ffffff'], bord: '#0b7285', stem: 1.3, karakters: ['cisca'], letters: ['s', 'z', 's'], letterKleur: '#0b7285' },
-  klankgroep: { kleur: 0x74b816, luifel: ['#74b816', '#ffffff'], bord: '#5c940d', stem: 0.95, karakters: ['kobus'], letters: ['bo', '-', 'men'], letterKleur: '#5c940d' },
+  klankgroep: { kleur: 0x74b816, luifel: ['#74b816', '#ffffff'], bord: '#5c940d', stem: 0.95, karakters: ['kobus'], letters: ['kk', 'of', 'k'], letterKleur: '#5c940d' },
   herhaalmix: { kleur: 0x0ca678, luifel: ['#0ca678', '#ffd43b'], bord: '#099268', stem: 1.05, karakters: ['max'], letters: ['c', 'ei', 'isch', 'tie'], letterKleur: '#099268' },
 };
 

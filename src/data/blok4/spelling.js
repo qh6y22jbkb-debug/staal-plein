@@ -8,9 +8,11 @@
  *    Begint het tweede woord met een s of z? Dan is het lastig te horen. Vervang het tweede woord
  *    door een woord dat niet met een s-klank begint: dorpsstraat → dorpsweg. Hoor je de s? Dan schrijf je hem.
  *  Lokaal 1 en 2 zijn nieuw. Lokaal 3 en 4 herhalen categorieën uit blok 3 (die woorden staan in
- *  src/data/spelling.js). Lokaal 5 is het klankgroepwoord (Staal categorie 10):
- *    Regel (Staal): Hoor je aan het eind van een klankgroep aa, ee, oo of uu? Dan schrijf je één letter: bo-men, ra-men.
- *    Het [gat] is de ene klinker; de foute schrijfwijze is dan vanzelf de dubbele klinker (boomen).
+ *  src/data/spelling.js). Lokaal 5 is het klankgroepwoord (Staal categorie 10): dubbele of enkele medeklinker.
+ *    Regel (Staal): Hoor je aan het eind van de klankgroep een korte klank? Dan schrijf je twee medeklinkers: bak-ker.
+ *    Hoor je een lange klank? Dan schrijf je één medeklinker: bo-men.
+ *    Het [gat] is de medeklinker (of de twee medeklinkers); de foute schrijfwijze is dan vanzelf
+ *    andersom: bakker → baker, bomen → bommen.
  *  Lokaal 6 is de Herhaalmix met alles door elkaar.
  *
  *  Zo schrijf je een woord: zie de uitleg bovenaan src/data/spelling.js. De tussen-s staat tussen [haakjes];
@@ -59,19 +61,19 @@ export const LOKAAL_TUSSENS_SZ = {
 
 export const LOKAAL_KLANKGROEP = {
   nummer: 5, id: 'klankgroep', cat: 'klankgroep', naam: 'Kobus Klankgroep', onderwerp: 'klankgroepwoord', icoon: '✂️', label: 'klankgroepwoord',
-  begroeting: 'Hoi! Ik ben Kobus Klankgroep. Ik knip woorden in stukjes: klankgroepen. Bij mij oefen je het klankgroepwoord!',
+  begroeting: 'Hoi! Ik ben Kobus Klankgroep. Ik knip woorden in stukjes: klankgroepen. Bij mij oefen je: één medeklinker of twee?',
   uitleg: [
-    { tekst: 'Verdeel het woord in klankgroepen. Hoor je aan het eind van een klankgroep aa, ee, oo of uu? Dan schrijf je maar één letter.', voorbeeld: 'bo-men → b**o**men<br>ra-men → r**a**men<br>mu-ren → m**u**ren' },
-    { tekst: 'Komt er in de klankgroep nog een medeklinker achter de klank? Dan schrijf je wél twee letters.', voorbeeld: 'boom → b**oo**m, maar bo-men → b**o**men' },
+    { tekst: 'Verdeel het woord in klankgroepen. Hoor je aan het eind van de klankgroep een korte klank (a, e, i, o, u)? Dan schrijf je twee medeklinkers.', voorbeeld: 'bak-ker → ba**kk**er<br>pan-nen → pa**nn**en' },
+    { tekst: 'Hoor je aan het eind van de klankgroep een lange klank (aa, ee, oo, uu)? Dan schrijf je één medeklinker.', voorbeeld: 'bo-men → bo**m**en<br>ra-men → ra**m**en' },
   ],
-  tip: 'Klap het woord in klankgroepen. Hoor je aan het eind van een klankgroep aa, ee, oo of uu? Schrijf dan één letter: bo-men, ra-men.',
+  tip: 'Klap het woord in klankgroepen. Korte klank aan het eind van de klankgroep? Twee medeklinkers: bak-ker. Lange klank? Eén medeklinker: bo-men.',
 };
 
 export const LOKAAL_MIX = {
   nummer: 6, id: 'herhaalmix', cat: 'mix', naam: 'Max Mix', onderwerp: 'herhaalmix', icoon: '🔀', label: 'mix',
   begroeting: 'Yo! Ik ben Max Mix. Bij mij komt alles door elkaar: de tussen-s, het klankgroepwoord én de woorden uit blok 3. Eerst kies je de categorie, dan schrijf je het woord!',
   uitleg: [
-    { tekst: 'Luister goed. Hoor je een s tussen twee woorden? Begint het tweede woord met een s of z? Hoor je aa, ee, oo of uu aan het eind van een klankgroep? Of hoor je heit, teit of ies aan het eind? Kies de categorie en schrijf het woord.', voorbeeld: 'onweersbui → tussen-s<br>dorpsstraat → tussen-s (s/z)<br>bo-men → klankgroepwoord<br>logisch → isch' },
+    { tekst: 'Luister goed. Hoor je een s tussen twee woorden? Begint het tweede woord met een s of z? Hoor je een korte of een lange klank aan het eind van een klankgroep? Of hoor je heit, teit of ies aan het eind? Kies de categorie en schrijf het woord.', voorbeeld: 'onweersbui → tussen-s<br>dorpsstraat → tussen-s (s/z)<br>bak-ker → klankgroepwoord<br>logisch → isch' },
   ],
   tip: 'Kijk eerst bij welke categorie het woord hoort. Gebruik dan de regel van die categorie.',
 };
@@ -141,49 +143,51 @@ export const SPELLING_WOORDEN = {
     { w: 'verjaardag[s]servetten', zin: 'Op tafel liggen vrolijke ___.', lang: true },
   ],
   klankgroep: [
-    { w: 'b[o]men', zin: 'De ___ in het bos zijn heel hoog.' },
-    { w: 'r[a]men', zin: 'Het is warm, dus we zetten de ___ open.' },
-    { w: 'z[o]mer', zin: 'In de ___ zwemmen we in het meer.' },
-    { w: 'm[u]ren', zin: 'De ___ van mijn kamer zijn blauw.' },
-    { w: 'k[a]bel', zin: 'De ___ van mijn oplader is te kort.' },
-    { w: 't[a]fel', zin: 'We eten met het hele gezin aan ___.' },
-    { w: 'sl[a]pen', zin: 'Na het kamp wil ik alleen nog maar ___.' },
-    { w: 'gr[o]te', zin: 'Mijn ___ zus zit al op de middelbare school.' },
-    { w: 'v[a]ker', zin: 'Ik wil ___ naar de bioscoop.' },
-    { w: 'p[a]pier', zin: 'Ik teken op een groot vel ___.' },
-    { w: 'k[o]nijn', zin: 'Ons ___ eet een wortel.' },
-    { w: 'm[e]ter', zin: 'Het zwembad is vijfentwintig ___ lang.' },
-    { w: 'st[u]ren', zin: 'Ik ga je straks een berichtje ___.' },
-    { w: 'n[a]men', zin: 'De juf leest alle ___ voor.' },
-    { w: 'h[o]tel', zin: 'Op vakantie slapen we in een ___.' },
-    { w: 'z[e]ker', zin: 'Weet je het heel ___?' },
-    { w: 'b[e]ker', zin: 'Ik drink chocolademelk uit een ___.' },
-    { w: 'v[o]gels', zin: 'De ___ fluiten vroeg in de ochtend.' },
-    { w: 'r[u]zie', zin: 'Mijn broer en ik hebben soms ___.' },
-    { w: 'gr[a]ven', zin: 'De hond gaat een gat ___ in de tuin.' },
+    // Korte klank: twee medeklinkers
+    { w: 'ba[kk]er', zin: 'De ___ verkoopt vers brood.' },
+    { w: 'ka[mm]en', zin: 'Ik moet mijn haar nog ___.' },
+    { w: 'ze[tt]en', zin: 'We ___ de stoelen in een kring.' },
+    { w: 'pa[nn]en', zin: 'Op het fornuis staan twee ___.' },
+    { w: 'zo[nn]ig', zin: 'Het is vandaag ___ en warm.' },
+    { w: 'bu[ss]en', zin: 'Bij school stoppen twee ___.' },
+    { w: 'li[pp]en', zin: 'In de winter heb ik droge ___.' },
+    { w: 'ri[dd]er', zin: 'De ___ rijdt op een wit paard.' },
+    { w: 'vi[ss]en', zin: 'In de vijver zwemmen ___.' },
+    { w: 'kla[pp]en', zin: 'Na het toneelstuk ___ we in onze handen.' },
+    // Lange klank: één medeklinker
+    { w: 'bo[m]en', zin: 'De ___ in het bos zijn heel hoog.' },
+    { w: 'ra[m]en', zin: 'Het is warm, dus we zetten de ___ open.' },
+    { w: 'ste[n]en', zin: 'In de rivier liggen gladde ___.' },
+    { w: 'mu[r]en', zin: 'De ___ van mijn kamer zijn blauw.' },
+    { w: 'ta[f]el', zin: 'We eten met het hele gezin aan ___.' },
+    { w: 'vo[g]els', zin: 'De ___ fluiten vroeg in de ochtend.' },
+    { w: 'sla[p]en', zin: 'Na het kamp wil ik alleen nog maar ___.' },
+    { w: 'ze[k]er', zin: 'Weet je het heel ___?' },
+    { w: 'be[k]er', zin: 'Ik drink chocolademelk uit een ___.' },
+    { w: 'ko[n]ijn', zin: 'Ons ___ eet een wortel.' },
     // Lang (alleen bij Goud)
-    { w: 'v[a]kantie', zin: 'In de ___ gaan we naar Frankrijk.', lang: true },
-    { w: 'ban[a]nen', zin: 'De aap eet een tros ___.', lang: true },
-    { w: 'tel[e]foon', zin: 'Mijn ___ is leeg, ik moet hem opladen.', lang: true },
-    { w: 'm[u]ziekles', zin: 'Op woensdag heb ik ___ op school.', lang: true },
-    { w: 'ap[o]theek', zin: 'Mama haalt medicijnen bij de ___.', lang: true },
-    { w: 'k[a]belbaan', zin: 'Met de ___ gaan we de berg op.', lang: true },
-    { w: 'z[o]mervakantie', zin: 'In de ___ zijn we zes weken vrij.', lang: true },
-    { w: 'slaapk[a]mer', zin: 'Mijn ___ is boven, naast de badkamer.', lang: true },
-    { w: 'tafell[a]ken', zin: 'Op het ___ zit een vlek van de soep.', lang: true },
-    { w: 'pap[e]gaai', zin: 'De ___ kan praten en fluiten.', lang: true },
-    { w: 'choc[o]lade', zin: 'Bij de warme ___ krijg ik slagroom.', lang: true },
-    { w: 'kr[o]kodil', zin: 'De ___ ligt met zijn bek open in de zon.', lang: true },
-    { w: 'tom[a]tensoep', zin: 'Op koude dagen eten we ___.', lang: true },
+    { w: 'bo[tt]erham', zin: 'Ik neem een ___ met kaas mee naar school.', lang: true },
+    { w: 'ka[tt]enmand', zin: 'De poes slaapt in de ___.', lang: true },
+    { w: 'wi[nn]aar', zin: 'De ___ van de wedstrijd krijgt een beker.', lang: true },
+    { w: 'pa[nn]enkoek', zin: 'Ik eet een ___ met stroop.', lang: true },
+    { w: 'ko[ff]iekopje', zin: 'Opa drinkt uit een groot ___.', lang: true },
+    { w: 'vla[gg]enmast', zin: 'Op Koningsdag hangt de vlag aan de ___.', lang: true },
+    { w: 'a[p]otheek', zin: 'Mama haalt medicijnen bij de ___.', lang: true },
+    { w: 'te[l]efoon', zin: 'Mijn ___ is leeg, ik moet hem opladen.', lang: true },
+    { w: 'ba[n]anen', zin: 'De aap eet een tros ___.', lang: true },
+    { w: 'kro[k]odil', zin: 'De ___ ligt met zijn bek open in de zon.', lang: true },
+    { w: 'va[k]antie', zin: 'In de ___ gaan we naar Frankrijk.', lang: true },
+    { w: 'zo[m]ervakantie', zin: 'In de ___ zijn we zes weken vrij.', lang: true },
+    { w: 'to[m]atensoep', zin: 'Op koude dagen eten we ___.', lang: true },
   ],
 };
 
 /** Foute schrijfwijze bij de tussen-s: het woord zonder s (onweerbui, dorpstraat).
- *  Bij het klankgroepwoord: de dubbele klinker (boomen, raamen). */
+ *  Bij het klankgroepwoord andersom: twee medeklinkers wordt één (baker), één wordt twee (bommen). */
 export const FOUTE_KLANK = {
   tussens: { s: [''] },
   tussenssz: { s: [''] },
-  klankgroep: { a: ['aa'], e: ['ee'], o: ['oo'], u: ['uu'] },
+  klankgroep: Object.fromEntries([...'bcdfghjklmnprstvwz'].flatMap((m) => [[m, [m + m]], [m + m, [m]]])),
 };
 
 /** Kinderen die door de Spellingwereld lopen (aanspreken met E) en wat ze zeggen. */
@@ -196,8 +200,8 @@ export const SPELLING_KINDEREN = {
     'Schoolplein heeft geen tussen-s. Je hoort hem ook niet!',
     'Lievelingskleur, lievelingseten, lievelingsspel… alles met een tussen-s!',
     'Bij Max Mix moet je eerst kiezen bij welke categorie een woord hoort. Lastig!',
-    'Bo-men: aan het eind van de klankgroep hoor ik oo. Dus schrijf ik maar één o!',
-    "Ik schreef laatst 'raamen'. Kobus zei: ra-men, één a!",
+    'Bak-ker: ik hoor een korte a, dus schrijf ik twee k’s!',
+    "Ik schreef laatst 'bommen' in plaats van bomen. Bo-men: lange o, dus één m!",
     'Gezondheidszorg: -heid én een tussen-s. Twee regels in één woord!',
     'Het dictee bij Goud is echt moeilijk. Goed luisteren!',
     'Ik zeg het woord altijd heel langzaam. Dan hoor ik de s beter.',

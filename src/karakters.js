@@ -28,7 +28,7 @@ export const STIJLEN = {
   tobias: { huid: 0xf0c09a, shirt: 0x5f3dc4, haar: 0x3b2314, extra: ['badge', 'bril', 'vlinderdas'], badge: 'isch', badgeKleur: '#5f3dc4' },
   carlo: { huid: 0xa86b45, shirt: 0xe03131, haar: 0x111111, hoed: 'petAchter', petKleur: 0xe03131, extra: ['badge'], badge: 'c=k', badgeKleur: '#c92a2a' },
   patty: { huid: 0xd99a6c, shirt: 0x1864ab, haar: 0x2b1a10, kapsel: 'knot', hoed: 'petAchter', petKleur: 0x0b2e5c, extra: ['badge'], badge: 'tie', badgeKleur: '#1864ab' },
-  kobus: { huid: 0xa86b45, shirt: 0x74b816, haar: 0x111111, hoed: 'petAchter', petKleur: 0x5c940d, extra: ['badge', 'bril'], badge: 'bo-men', badgeKleur: '#5c940d' },
+  kobus: { huid: 0xa86b45, shirt: 0x74b816, haar: 0x111111, hoed: 'petAchter', petKleur: 0x5c940d, extra: ['badge', 'bril'], badge: 'kk/k', badgeKleur: '#5c940d' },
   max: { huid: 0xf2c29b, shirt: 0x0ca678, haar: 0xe8590c, extra: ['badge', 'snor'], badge: 'mix', badgeKleur: '#099268' },
   // De Bieb (herhalingsblok): Peter, Olga en Gijs doen ook mee; nieuw zijn Lies en Bob.
   lies: { huid: 0xf2c29b, shirt: 0x2b8a3e, haar: 0x9a9a9a, kapsel: 'knot', extra: ['bril', 'badge'], badge: 'lv', badgeKleur: '#e8590c' },

@@ -133,15 +133,17 @@ check(HERHAAL_LOKALEN.length === 2, 'niet precies 2 herhaallokalen');
   check(kort >= 10 && lang >= 6, 'klankgroep', `te weinig woorden (${kort} gewoon, ${lang} lang)`);
   const gezien = new Set();
   for (const item of woorden) {
-    // voor[klinker]na: één a/e/o/u aan het eind van een klankgroep, daarna één medeklinker en een klinker.
-    const m = /^([a-z]*[^aeiou[])\[([aeou])\]((?:ch|th|[bcdfghjklmnpqrstvwxz])[aeiouy][a-z]*)$/.exec(item.w);
-    check(m, 'klankgroep', 'woord niet als voor[klinker]na met een open klankgroep', item.w);
+    // voor[medeklinker(s)]na: de klankgroep eindigt op één klinker, dan één of twee dezelfde medeklinkers, dan een klinker.
+    const m = /^((?:[a-z]*[^aeiou])?[aeiou])\[(([bcdfghjklmnprstvwz])\3?)\]([aeiou][a-z]*)$/.exec(item.w);
+    check(m, 'klankgroep', 'woord niet als voor[medeklinker]na geschreven', item.w);
     if (!m) continue;
-    const woord = m[1] + m[2] + m[3];
+    const woord = m[1] + m[2] + m[4];
     check(!gezien.has(woord), 'klankgroep', 'dubbel woord', woord);
     gezien.add(woord);
     check(item.zin?.split('___').length === 2, 'klankgroep', 'zin zonder (of met meer dan één) gat', item.w);
   }
+  const dubbel = woorden.filter((w) => /\[(.)\1\]/.test(w.w)).length;
+  check(dubbel >= 8 && woorden.length - dubbel >= 8, 'klankgroep', `te weinig van één soort (${dubbel} dubbel)`);
 }
 
 /* ---------- Komma ---------- */
