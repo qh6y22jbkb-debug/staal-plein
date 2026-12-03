@@ -22,7 +22,7 @@
 export const SPELLING_LEERGROEP = {
   naam: 'Spellingwereld',
   deurBord: 'Spellingwereld',
-  welkom: 'Welkom in de Spellingwereld van blok 4! Nieuw: de tussen-s. In de andere lokalen herhaal je blok 3.',
+  welkom: 'Welkom in de Spellingwereld van blok 4! Nieuw: de tussen-s en het klankgroepwoord. In lokaal 3 en 4 herhaal je blok 3.',
   slotTitel: 'De Spellingwereld is nog dicht',
 };
 
