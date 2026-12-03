@@ -318,7 +318,7 @@ const SPELLING_KINDEREN_BLOK3 = {
 /* ---------- Blok 4 (bouwvariant VITE_WERELD=blok4, inhoud in src/data/blok4/spelling.js) ---------- */
 const IS_BLOK4 = VARIANT === 'blok4';
 
-/** Lokaal 3, 4 en 5 in blok 4: herhaling van een categorie uit blok 3 (zelfde woorden en uitleg). */
+/** Lokaal 3 en 4 in blok 4: herhaling van een categorie uit blok 3 (zelfde woorden en uitleg). */
 const HERHAAL_LOKALEN = BLOK4.HERHAAL_LOKALEN.map(({ nummer, cat }) => {
   const l = ALLE_LOKALEN.find((x) => x.cat === cat);
   return { ...l, nummer, onderwerp: `${l.onderwerp} (herhaling)` };
@@ -327,7 +327,7 @@ const HERHAAL_LOKALEN = BLOK4.HERHAAL_LOKALEN.map(({ nummer, cat }) => {
 export const SPELLING_LEERGROEP = IS_BLOK4 ? { ...SPELLING_LEERGROEP_BLOK3, ...BLOK4.SPELLING_LEERGROEP } : SPELLING_LEERGROEP_BLOK3;
 export const SPELLINGKAART = IS_BLOK4 ? BLOK4.SPELLINGKAART : SPELLINGKAART_BLOK3;
 export const SPELLING_LOKALEN = IS_BLOK4
-  ? [BLOK4.LOKAAL_TUSSENS, BLOK4.LOKAAL_TUSSENS_SZ, ...HERHAAL_LOKALEN, BLOK4.LOKAAL_MIX]
+  ? [BLOK4.LOKAAL_TUSSENS, BLOK4.LOKAAL_TUSSENS_SZ, ...HERHAAL_LOKALEN, BLOK4.LOKAAL_KLANKGROEP, BLOK4.LOKAAL_MIX]
   : SPELLING_LOKALEN_BLOK3;
 export const SPELLING_WOORDEN = IS_BLOK4 ? { ...SPELLING_WOORDEN_BLOK3, ...BLOK4.SPELLING_WOORDEN } : SPELLING_WOORDEN_BLOK3;
 export const FOUTE_KLANK = IS_BLOK4 ? { ...FOUTE_KLANK_BLOK3, ...BLOK4.FOUTE_KLANK } : FOUTE_KLANK_BLOK3;

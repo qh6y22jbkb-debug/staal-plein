@@ -5,7 +5,7 @@
 // - Komma: per zin klopt het aantal komma's met de soorten, ELDA bij directe rede, geen komma voor en/of,
 //   na een vraagteken of uitroepteken geen komma, genoeg zinnen per leesplek en niveau.
 import { WERKWOORD_KRAMEN, WERKWOORD_SPELLEN } from '../src/data/blok4/werkwoorden.js';
-import { SPELLING_WOORDEN, LOKAAL_TUSSENS, LOKAAL_TUSSENS_SZ, HERHAAL_LOKALEN } from '../src/data/blok4/spelling.js';
+import { SPELLING_WOORDEN, LOKAAL_TUSSENS, LOKAAL_TUSSENS_SZ, LOKAAL_KLANKGROEP, HERHAAL_LOKALEN } from '../src/data/blok4/spelling.js';
 import { BIEB_PLEKKEN, KOMMA_ZINNEN, KOMMA_TEKSTEN } from '../src/data/blok4/bieb.js';
 import { isGoed, delenVan, goedeAntwoorden, schoonAntwoord } from '../src/minispellen/werkwoordcontrole.js';
 import { kommaWoorden, kommaPlekken, kommaGoed, zonderKommas, kommaZinnenVoor } from '../src/bieb/komma.js';
@@ -123,7 +123,26 @@ for (const lokaal of [LOKAAL_TUSSENS, LOKAAL_TUSSENS_SZ]) {
     check(tweedeSz === (lokaal === LOKAAL_TUSSENS_SZ), lokaal.id, tweedeSz ? 'tweede woord begint met s/z: hoort in lokaal 2' : 'tweede woord begint niet met s/z', woord);
   }
 }
-check(HERHAAL_LOKALEN.length === 3, 'niet precies 3 herhaallokalen');
+check(HERHAAL_LOKALEN.length === 2, 'niet precies 2 herhaallokalen');
+
+/* ---------- Klankgroepwoord (lokaal 5) ---------- */
+{
+  const woorden = SPELLING_WOORDEN[LOKAAL_KLANKGROEP.cat] ?? [];
+  const kort = woorden.filter((w) => !w.lang).length;
+  const lang = woorden.filter((w) => w.lang).length;
+  check(kort >= 10 && lang >= 6, 'klankgroep', `te weinig woorden (${kort} gewoon, ${lang} lang)`);
+  const gezien = new Set();
+  for (const item of woorden) {
+    // voor[klinker]na: één a/e/o/u aan het eind van een klankgroep, daarna één medeklinker en een klinker.
+    const m = /^([a-z]*[^aeiou[])\[([aeou])\]((?:ch|th|[bcdfghjklmnpqrstvwxz])[aeiouy][a-z]*)$/.exec(item.w);
+    check(m, 'klankgroep', 'woord niet als voor[klinker]na met een open klankgroep', item.w);
+    if (!m) continue;
+    const woord = m[1] + m[2] + m[3];
+    check(!gezien.has(woord), 'klankgroep', 'dubbel woord', woord);
+    gezien.add(woord);
+    check(item.zin?.split('___').length === 2, 'klankgroep', 'zin zonder (of met meer dan één) gat', item.w);
+  }
+}
 
 /* ---------- Komma ---------- */
 
